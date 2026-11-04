@@ -35,19 +35,19 @@ SMODS.Joker({
 				scalar_value = "scaling_mod_mod",
 			})
 		end
-	end,
-	calc_scaling = function(_self, self, card, initial, scalar_value, args)
-		if card.config.center.key == "j_mf_triangle" then
-			return nil
-		end
-		if args.operation == "X" then
-			return {
-				override_scalar_value = { value = scalar_value ^ self.ability.extra.scaling_mod },
-			}
-		else
-			return {
-				override_scalar_value = { value = scalar_value * self.ability.extra.scaling_mod },
-			}
+		if context.scaling_card then
+    		if context.card.config.center.key == "j_mf_triangle" then
+    			return nil
+    		end
+    		if context.operation == "X" then
+    			return {
+    				override_scalar_value = { value = context.scalar ^ card.ability.extra.scaling_mod },
+    			}
+    		else
+    			return {
+    				override_scalar_value = { value = context.scalar * card.ability.extra.scaling_mod },
+    			}
+    		end
 		end
 	end,
 })
