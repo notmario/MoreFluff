@@ -46,6 +46,10 @@ FLUFF.calculate = function(self, context)
 				end
 			}))
 		end
+
+		for k, v in pairs(G.I.CARD) do
+			if v.ability then SMODS.debuff_card(v, false, "allicantdo") end
+		end
 	end
 
 	if context.selling_card and context.card.ability.mf_exile_until_id then
